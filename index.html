@@ -1,233 +1,121 @@
- 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
 
-body {
-    background: #f6f0e7;
-    color: #493326;
-    font-family: 'Poppins', sans-serif;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Drizzle | Dessert Café</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-.header {
-    background: #4b3025;
-    color: #fff4e7;
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-}
+<body>
 
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    color: #fff4e7;
-    text-decoration: none;
-}
+<header>
+    <h1>Daily Drizzle ☕</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#cart">Cart 🛒</a>
+    </nav>
+</header>
 
-.logo span {
-    color: #d8b995;
-    font-size: 16px;
-}
+<section id="home">
+    <h2>A Little Sweetness in Every Moment</h2>
+    <p>Welcome to Daily Drizzle – Your cozy dessert corner.</p>
+    <a href="#menu">Explore Our Menu</a>
+</section>
 
-.navbar a {
-    color: #fff4e7;
-    text-decoration: none;
-    margin: 10px;
-    font-size: 13px;
-}
+<section id="menu">
+    <h2>Our Special Desserts</h2>
 
-.navbar a:hover {
-    color: #d8b995;
-}
+    <div class="menu-container">
 
-.home {
-    min-height: 500px;
-    display: flex;
-    align-items: center;
-    padding: 70px 9%;
-    color: white;
-    background: linear-gradient(90deg, #332016cc, #33201633),
-    url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85') center/cover;
-}
+        <div class="dessert">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500" alt="Chocolate Brownie">
+            <h3>Chocolate Brownie</h3>
+            <p>Rich and fudgy chocolate delight.</p>
+            <h4>₹149</h4>
+            <input type="number" min="1" value="1">
+            <button>Add to Cart</button>
+        </div>
 
-.home-content {
-    max-width: 550px;
-}
+        <div class="dessert">
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500" alt="Cheesecake">
+            <h3>Biscoff Cheesecake</h3>
+            <p>Creamy cheesecake with cookie flavour.</p>
+            <h4>₹199</h4>
+            <input type="number" min="1" value="1">
+            <button>Add to Cart</button>
+        </div>
 
-.home h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 55px;
-    margin: 20px 0;
-}
+        <div class="dessert">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Lava Cake">
+            <h3>Chocolate Lava Cake</h3>
+            <p>Warm cake with a chocolate centre.</p>
+            <h4>₹179</h4>
+            <input type="number" min="1" value="1">
+            <button>Add to Cart</button>
+        </div>
 
-.home p {
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
+        <div class="dessert">
+            <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500" alt="Tiramisu">
+            <h3>Tiramisu</h3>
+            <p>A classic creamy coffee dessert.</p>
+            <h4>₹189</h4>
+            <input type="number" min="1" value="1">
+            <button>Add to Cart</button>
+        </div>
 
-.subtitle, .section-heading span {
-    color: #b58b64;
-    letter-spacing: 3px;
-    font-size: 12px;
-}
+        <div class="dessert">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" alt="Caramel Pudding">
+            <h3>Caramel Pudding</h3>
+            <p>Soft pudding with sweet caramel.</p>
+            <h4>₹99</h4>
+            <input type="number" min="1" value="1">
+            <button>Add to Cart</button>
+        </div>
 
-.btn, button {
-    background: #b58b64;
-    color: white;
-    border: none;
-    padding: 11px 20px;
-    cursor: pointer;
-    text-decoration: none;
-    border-radius: 4px;
-}
+        <div class="dessert">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500" alt="Chocolate Shake">
+            <h3>Chocolate Shake</h3>
+            <p>Delicious and creamy chocolate shake.</p>
+            <h4>₹129</h4>
+            <input type="number" min="1" value="1">
+            <button>Add to Cart</button>
+        </div>
 
-section {
-    padding: 70px 8%;
-}
+    </div>
+</section>
 
-.section-heading {
-    text-align: center;
-    margin-bottom: 40px;
-}
+<section id="cart">
+    <h2>Your Shopping Cart 🛒</h2>
+    <div id="cart-items"></div>
+    <h3>Grand Total: ₹<span id="total">0</span></h3>
+    <button>Place Order</button>
+</section>
 
-.section-heading h2 {
-    font: 36px 'Playfair Display', serif;
-    margin: 12px;
-}
+<section id="about">
+    <h2>About Daily Drizzle</h2>
+    <p>
+        Daily Drizzle is a cozy dessert café offering delicious
+        treats made to bring sweetness to your everyday moments.
+    </p>
+</section>
 
-.section-heading p {
-    color: #887568;
-    font-size: 13px;
-}
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: hello@dailydrizzle.com</p>
+    <p>Thank you for visiting Daily Drizzle!</p>
+</section>
 
-.menu-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
+<footer>
+    <p>© 2027 Daily Drizzle. All Rights Reserved.</p>
+</footer>
 
-.menu-card {
-    background: #fffaf3;
-    text-align: center;
-    padding-bottom: 20px;
-    border: 1px solid #e8d9c8;
-}
+<script src="script.js"></script>
 
-.menu-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-.menu-info {
-    padding: 15px;
-}
-
-.menu-info h3 {
-    font: 21px 'Playfair Display', serif;
-    margin-bottom: 8px;
-}
-
-.menu-info p {
-    font-size: 12px;
-    margin: 8px;
-    color: #887568;
-}
-
-.menu-info h4, .item-amount {
-    color: #895b3d;
-    margin: 10px;
-}
-
-.quantity {
-    width: 55px;
-    padding: 6px;
-    margin: 8px;
-}
-
-.add-cart, .buy-now {
-    margin: 5px;
-}
-
-.buy-now {
-    background: #4b3025;
-}
-
-.cart-section, .about {
-    background: #e9ddce;
-    text-align: center;
-}
-
-.cart-total {
-    margin-top: 25px;
-}
-
-.cart-total h3 {
-    margin-bottom: 20px;
-}
-
-#cart-items p {
-    padding: 10px;
-}
-
-.empty-cart {
-    color: #806b5c;
-}
-
-.about-content {
-    max-width: 700px;
-    margin: auto;
-    line-height: 2;
-    color: #735e4f;
-}
-
-.contact {
-    text-align: center;
-}
-
-.contact-info p {
-    margin: 12px;
-    color: #806b5c;
-}
-
-.footer {
-    background: #4b3025;
-    color: #f6eadd;
-    text-align: center;
-    padding: 25px;
-    line-height: 2;
-}
-
-.footer span {
-    color: #d8b995;
-}
-
-@media (max-width: 750px) {
-    .header {
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .navbar {
-        text-align: center;
-    }
-
-    .menu-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .home h1 {
-        font-size: 40px;
-    }
-}
-
-@media (max-width: 450px) {
-    .menu-container {
-        grid-template-columns: 1fr;
-    }
-}
+</body>
+</html>
+```
