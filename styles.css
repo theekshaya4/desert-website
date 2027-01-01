@@ -17,11 +17,11 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background: #f8f0e7;
-    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+    background: #eadbc8;
+    color: #4b2e24;
+    margin: 0;
 }
-
 /* HEADER */
 
 header {
