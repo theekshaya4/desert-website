@@ -106,6 +106,7 @@ nav a:hover {
 .menu {
     padding: 75px 7%;
     text-align: center;
+    background: transparent;
 }
 
 .menu h1, .about h1, .contact h1 {
