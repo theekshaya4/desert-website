@@ -1,0 +1,47 @@
+body {
+    font-family: Arial;
+    background-color: lightyellow;
+    text-align: center;
+    margin: 0;
+}
+
+header {
+    background-color: orangered;
+    color: white;
+    padding: 20px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+.hero {
+    background-color: peachpuff;
+    padding: 50px;
+}
+
+button {
+    background-color: orangered;
+    color: white;
+    padding: 10px;
+    border: none;
+}
+
+.menu {
+    padding: 30px;
+}
+
+.food {
+    background-color: white;
+    margin: 20px;
+    padding: 20px;
+}
+
+footer {
+    background-color: black;
+    color: white;
+    padding: 15px;
+}
+
