@@ -1,384 +1,115 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
-<link rel="stylesheet" href="style.css">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Drizzle | カウシ Café</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-         body {
-            background: #f6f0e7;
-            color: #493326;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        header {
-            background: #4b3025;
-            color: #f8eee0;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 27px;
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 17px;
-            color: #d8b995;
-        }
-
-        nav a {
-            color: #f8eee0;
-            text-decoration: none;
-            margin-left: 23px;
-            font-size: 13px;
-        }
-
-        nav a:hover {
-            color: #d9b58c;
-        }
-
-        .hero {
-            min-height: 570px;
-            display: flex;
-            align-items: center;
-            padding: 70px 9%;
-            background: linear-gradient(90deg, rgba(44,27,19,.83), rgba(44,27,19,.2)),
-            url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85');
-            background-size: cover;
-            background-position: center;
-            color: white;
-        }
-
-        .hero-content {
-            max-width: 540px;
-        }
-
-        .small-title {
-            color: #e4c39f;
-            letter-spacing: 4px;
-            font-size: 12px;
-            margin-bottom: 18px;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(45px, 7vw, 75px);
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            color: #f1e5d7;
-            line-height: 1.9;
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #d6b18a;
-            color: #40291e;
-            padding: 13px 28px;
-            text-decoration: none;
-            font-size: 13px;
-            letter-spacing: 1px;
-            border-radius: 2px;
-        }
-
-        section {
-            padding: 85px 9%;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .section-heading span {
-            color: #a17a56;
-            letter-spacing: 4px;
-            font-size: 11px;
-        }
-
-        .section-heading h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 39px;
-            margin-top: 10px;
-        }
-
-        .section-heading p {
-            font-size: 13px;
-            color: #887568;
-            margin-top: 10px;
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 27px;
-        }
-
-        .menu-card {
-            background: #fffaf3;
-            padding-bottom: 22px;
-            text-align: center;
-            border: 1px solid #e9ded0;
-            transition: .3s;
-        }
-
-        .menu-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 12px 25px rgba(70,45,30,.12);
-        }
-
-        .menu-card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-        }
-
-        .menu-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 21px;
-            margin: 17px 5px 8px;
-        }
-
-        .menu-card p {
-            font-size: 12px;
-            color: #887568;
-            padding: 0 12px;
-        }
-
-        .price {
-            display: block;
-            color: #8b5b3e;
-            font-weight: 600;
-            margin-top: 12px;
-            font-size: 17px;
-        }
-
-        .about {
-            background: #e9ddce;
-            text-align: center;
-        }
-
-        .about-content {
-            max-width: 720px;
-            margin: auto;
-        }
-
-        .about-content p {
-            color: #735e4f;
-            font-size: 14px;
-            line-height: 2;
-            margin-top: 20px;
-        }
-
-        .contact {
-            background: #f6f0e7;
-            text-align: center;
-        }
-
-        .contact p {
-            color: #806b5c;
-            margin: 12px 0;
-            font-size: 14px;
-        }
-
-        footer {
-            background: #4b3025;
-            color: #e9d9c8;
-            text-align: center;
-            padding: 28px 15px;
-            font-size: 12px;
-            line-height: 2;
-        }
-
-        footer span {
-            color: #d9b58c;
-            font-family: 'Noto Sans JP', sans-serif;
-        }
-
-        @media (max-width: 750px) {
-            header {
-                justify-content: center;
-                text-align: center;
-            }
-
-            nav a {
-                margin: 7px;
-                display: inline-block;
-            }
-
-            .menu-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 13px;
-            }
-
-            .menu-card img {
-                height: 150px;
-            }
-
-            .menu-card h3 {
-                font-size: 17px;
-            }
-
-            section {
-                padding: 60px 5%;
-            }
-        }
-
-        @media (max-width: 430px) {
-            .menu-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .menu-card img {
-                height: 220px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
-        <div class="logo">
-            Daily Drizzle <span>(カウシ)</span>
+<header>
+    <h2>Daily Drizzle (カウシ)</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>A Little Sweetness in Every Moment.</h1>
+        <p>Discover your happy place with delicious desserts and freshly made treats.</p>
+        <a href="#menu" class="btn">EXPLORE OUR MENU</a>
+    </div>
+</section>
+
+<section id="menu">
+    <div class="section-heading">
+        <h2>Our Sweet Menu</h2>
+        <p>A little treat to make your day sweeter.</p>
+    </div>
+
+    <div class="menu-grid">
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80">
+            <h3>Chocolate Brownie</h3>
+            <p>Rich and full of chocolate goodness.</p>
+            <span class="price">₹149</span>
+            <button class="cart-btn">Add to Cart</button>
+            <button class="buy-btn" data-name="Chocolate Brownie" data-price="149">Buy Now</button>
         </div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#menu">Menu</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
-
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="small-title">WELCOME TO OUR LITTLE CAFÉ</div>
-
-            <h1>A Little Sweetness in Every Moment.</h1>
-
-            <p>
-                Discover your happy place with delicious desserts,
-                freshly made treats and a little sprinkle of sweetness.
-            </p>
-
-            <a href="#menu" class="btn">EXPLORE OUR MENU</a>
-        </div>
-    </section>
-
-    <section id="menu">
-        <div class="section-heading">
-            <span>MADE WITH LOVE</span>
-            <h2>Our Sweet Menu</h2>
-            <p>A little treat to make your day sweeter.</p>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80">
+            <h3>Biscoff Cheesecake</h3>
+            <p>Creamy cheesecake with caramel biscuit.</p>
+            <span class="price">₹199</span>
+            <button class="cart-btn">Add to Cart</button>
+            <button class="buy-btn" data-name="Biscoff Cheesecake" data-price="199">Buy Now</button>
         </div>
 
-        <div class="menu-grid">
-
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Chocolate brownie">
-                <h3>Chocolate Brownie</h3>
-                <span class="price">₹149</span>
-                <p>Rich, soft and full of chocolate goodness.</p>
-<button class="buy-btn" data-name="Chocolate Brownie" data-price="149">
-    Order Now →
-</button>       
-               <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80" alt="Cheesecake">
-                <h3>Biscoff Cheesecake</h3>
-                <p>Creamy cheesecake with a caramel biscuit touch.</p>
-                <span class="price">₹199</span>
-<button class="buy-btn" data-name="Chocolate Brownie" data-price="149">
-    Order Now →
-</button>
-                <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Lava cake">
-                <h3>Lava Cake</h3>
-                <p>A soft chocolate cake with a gooey centre.</p>
-                <span class="price">₹179</span>
-<button class="buy-btn" data-name="Chocolate Brownie" data-price="149">
-    Order Now →
-</button>
-               <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80" alt="Tiramisu">
-                <h3>Tiramisu</h3>
-                <p>A delicate coffee-flavoured Italian dessert.</p>
-                <span class="price">₹189</span>
-               <div class="menu-card">
-               <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" alt="Caramel pudding">
-                <h3>Caramel Pudding</h3>
-                <p>Silky smooth pudding with golden caramel.</p>
-                <span class="price">₹99</span>
-<button class="buy-btn" data-name="Chocolate Brownie" data-price="149">
-    Order Now →
-</button>     
-                <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80" alt="Chocolate shake">
-                <h3>Chocolate Shake</h3>
-                <p>A chilled, creamy chocolate delight.</p>
-                <span class="price">₹129</span>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="about" id="about">
-        <div class="about-content">
-            <div class="section-heading">
-                <span>OUR LITTLE STORY</span>
-                <h2>About Our Café</h2>
-            </div>
-
-            <p>
-                Welcome to Daily Drizzle, a little corner filled with
-                sweetness and warmth. We believe that every day deserves
-                a special treat. From rich chocolate brownies to creamy
-                cheesecakes, every dessert brings a little happiness
-                to your day.
-            </p>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <div class="section-heading">
-            <span>COME SAY HELLO</span>
-            <h2>Contact Us</h2>
-            <p>Sweet moments are always better when shared.</p>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80">
+            <h3>Lava Cake</h3>
+            <p>Soft chocolate cake with gooey centre.</p>
+            <span class="price">₹179</span>
+            <button class="cart-btn">Add to Cart</button>
+            <button class="buy-btn" data-name="Lava Cake" data-price="179">Buy Now</button>
         </div>
 
-        <p>Daily Drizzle (カウシ) Café</p>
-        <p>Email: hello@dailydrizzle.com</p>
-        <p>Thank you for visiting our little café!</p>
-    </section>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80">
+            <h3>Tiramisu</h3>
+            <p>A delicious Italian coffee dessert.</p>
+            <span class="price">₹189</span>
+            <button class="cart-btn">Add to Cart</button>
+            <button class="buy-btn" data-name="Tiramisu" data-price="189">Buy Now</button>
+        </div>
 
-    <footer>
-        <h3>Daily Drizzle <span>(カウシ)</span></h3>
-        <p>Made with sweetness and love.</p>
-        <p>© 2027 Daily Drizzle Café. All Rights Reserved.</p>
-    </footer>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80">
+            <h3>Caramel Pudding</h3>
+            <p>Silky pudding with golden caramel.</p>
+            <span class="price">₹99</span>
+            <button class="cart-btn">Add to Cart</button>
+            <button class="buy-btn" data-name="Caramel Pudding" data-price="99">Buy Now</button>
+        </div>
 
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80">
+            <h3>Chocolate Shake</h3>
+            <p>A chilled and creamy chocolate delight.</p>
+            <span class="price">₹129</span>
+            <button class="cart-btn">Add to Cart</button>
+            <button class="buy-btn" data-name="Chocolate Shake" data-price="129">Buy Now</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About Our Café</h2>
+    <p>Welcome to Daily Drizzle, a little corner filled with sweetness and warmth. Every dessert brings a little happiness to your day.</p>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Daily Drizzle (カウシ) Café</p>
+    <p>Email: hello@dailydrizzle.com</p>
+    <p>Thank you for visiting our café!</p>
+</section>
+
+<footer>
+    <h3>Daily Drizzle (カウシ)</h3>
+    <p>Made with sweetness and love.</p>
+    <p>© 2027 Daily Drizzle Café. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
