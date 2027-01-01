@@ -1,86 +1,256 @@
-body {
+```css
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap');
+
+* {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #fffbea;
-    color: #333;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f1e8;
+    color: #4b3026;
+}
+
+/* Header */
+
 header {
-    background-color: #ff4500;
-    color: white;
-    text-align: center;
-    padding: 20px;
+    background: #4b3026;
+    color: #fff5e9;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
 header h1 {
-    margin: 5px;
-    font-size: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
 }
 
 nav a {
-    color: white;
+    color: #fff5e9;
     text-decoration: none;
-    margin: 12px;
+    margin: 10px;
+    font-size: 14px;
 }
 
-.hero {
-    background-color: #ffe0bd;
+nav a:hover {
+    color: #d9ad7c;
+}
+
+/* Home */
+
+#home {
+    min-height: 430px;
     text-align: center;
-    padding: 60px 20px;
+    padding: 130px 20px;
+    background: linear-gradient(#0006, #0006),
+    url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1200') center/cover;
+    color: white;
 }
 
-.hero h2 {
-    font-size: 30px;
+#home h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+#home p {
+    font-size: 16px;
+}
+
+#home a {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #d9ad7c;
+    color: #3e261d;
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+/* Sections */
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+/* Dessert Menu */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.dessert {
+    background: #fffaf4;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #4b30261a;
+    transition: 0.3s;
+}
+
+.dessert:hover {
+    transform: translateY(-7px);
+}
+
+.dessert img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.dessert h3 {
+    margin: 15px 0 8px;
+    font-family: 'Playfair Display', serif;
+}
+
+.dessert p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.dessert h4 {
+    color: #a36d42;
+    margin-bottom: 12px;
+}
+
+/* Buttons and Inputs */
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #c9a88b;
+    border-radius: 7px;
+    background: #fffaf4;
+    font-family: inherit;
+}
+
+.dessert input {
+    width: 60px;
 }
 
 button {
-    background-color: #ff4500;
+    background: #5a382a;
     color: white;
     border: none;
-    padding: 12px 20px;
-    border-radius: 6px;
+    padding: 10px 16px;
+    border-radius: 20px;
     cursor: pointer;
-    margin: 8px;
+    margin: 6px;
+    font-family: inherit;
 }
 
 button:hover {
-    background-color: #cc3700;
+    background: #a36d42;
 }
 
-.menu {
-    text-align: center;
-    padding: 30px 15px;
+.add-btn {
+    background: #79513b;
 }
 
-.food {
-    background-color: white;
+.buy-btn {
+    background: #c08b5c;
+}
+
+/* Cart */
+
+#cart {
+    background: #eee0d0;
+}
+
+#cart-items {
     margin: 20px auto;
-    padding: 25px;
-    width: 80%;
-    max-width: 400px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px #ddd;
+    max-width: 600px;
+    line-height: 2;
 }
 
-.food h3 {
-    color: #ff4500;
-    font-size: 22px;
+/* Order Form */
+
+#order {
+    background: #fffaf4;
 }
 
-.food p {
-    font-size: 18px;
+#order-form {
+    max-width: 500px;
+    margin: auto;
 }
 
-#total {
-    text-align: center;
-    color: #ff4500;
-    padding: 15px;
+#order-form textarea {
+    height: 100px;
+    resize: vertical;
 }
+
+#order-message {
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* About and Contact */
+
+#about p, #contact p {
+    max-width: 650px;
+    margin: 10px auto;
+    line-height: 1.8;
+}
+
+/* Footer */
 
 footer {
-    background-color: black;
+    background: #4b3026;
     color: white;
     text-align: center;
     padding: 20px;
 }
 
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #home h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+    nav a {
+        margin: 6px;
+    }
+}
+```
