@@ -1,116 +1,120 @@
 
+let selectedName = "";
+let selectedPrice = 0;
 let cart = [];
 
-const cartItems = document.getElementById("cart-items");
-const total = document.getElementById("total");
-const orderTotal = document.getElementById("order-total");
+// BUY NOW
+document.querySelectorAll(".buy-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        selectedName = button.dataset.name;
+        selectedPrice = Number(button.dataset.price);
 
-// Update Cart
-function updateCart() {
-    cartItems.innerHTML = "";
-    let grandTotal = 0;
+        document.getElementById("product-name").innerText = selectedName;
+        document.getElementById("product-price").innerText = selectedPrice;
+        document.getElementById("quantity").value = 1;
+        document.getElementById("total-price").innerText = selectedPrice;
 
-    if (cart.length === 0) {
-        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+        document.getElementById("order-form").style.display = "block";
+        document.getElementById("success-message").style.display = "none";
+        document.getElementById("order-box").style.display = "flex";
+    });
+});
+
+// QUANTITY AND TOTAL
+document.getElementById("quantity").addEventListener("input", function() {
+    let quantity = Math.max(1, Number(this.value) || 1);
+    document.getElementById("total-price").innerText = selectedPrice * quantity;
+});
+
+// CLOSE ORDER
+document.getElementById("close-order").addEventListener("click", () => {
+    document.getElementById("order-box").style.display = "none";
+});
+
+// PLACE ORDER
+document.getElementById("order-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("customer-name").value.trim();
+    let address = document.getElementById("customer-address").value.trim();
+    let phone = document.getElementById("customer-phone").value.trim();
+    let quantity = Number(document.getElementById("quantity").value);
+
+    if (!name || !address || !/^[0-9]{10}$/.test(phone) || !Number.isInteger(quantity) || quantity < 1) {
+        alert("Please enter valid order details!");
+        return;
     }
 
-    cart.forEach((item, index) => {
-        let amount = item.price * item.quantity;
-        grandTotal += amount;
+    document.getElementById("order-form").style.display = "none";
+    document.getElementById("success-message").style.display = "block";
+});
 
-        cartItems.innerHTML += `
-            <p>
-                ${item.name} × ${item.quantity}
-                - ₹${amount}
-                <button onclick="removeItem(${index})">Remove</button>
-            </p>
-        `;
-    });
+// ADD TO CART
+document.querySelectorAll(".cart-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        let name = button.dataset.name;
+        let price = Number(button.dataset.price);
 
-    total.innerText = grandTotal;
-    orderTotal.innerText = grandTotal;
-}
+        let item = cart.find(product => product.name === name);
 
-// Add to Cart
-document.querySelectorAll(".add-btn").forEach(button => {
-    button.addEventListener("click", function () {
-        let dessert = this.closest(".dessert");
-        let name = dessert.dataset.name;
-        let price = Number(dessert.dataset.price);
-        let quantity = Number(dessert.querySelector(".quantity").value);
-
-        if (quantity < 1) return;
-
-        let existing = cart.find(item => item.name === name);
-
-        if (existing) {
-            existing.quantity += quantity;
+        if (item) {
+            item.quantity++;
         } else {
-            cart.push({ name, price, quantity });
+            cart.push({name, price, quantity: 1});
         }
 
         updateCart();
+        document.getElementById("cart-box").style.display = "block";
         alert(name + " added to cart!");
     });
 });
 
-// Buy Now
-document.querySelectorAll(".buy-btn").forEach(button => {
-    button.addEventListener("click", function () {
-        let dessert = this.closest(".dessert");
-        let name = dessert.dataset.name;
-        let price = Number(dessert.dataset.price);
-        let quantity = Number(dessert.querySelector(".quantity").value);
+// UPDATE CART
+function updateCart() {
+    let cartItems = document.getElementById("cart-items");
+    let total = 0;
 
-        if (quantity < 1) return;
+    cartItems.innerHTML = "";
 
-        cart = [{ name, price, quantity }];
-        updateCart();
+    cart.forEach(item => {
+        total += item.price * item.quantity;
 
-        document.getElementById("order").scrollIntoView({
-            behavior: "smooth"
-        });
+        cartItems.innerHTML += `
+            <p>${item.name} × ${item.quantity} = ₹${item.price * item.quantity}</p>
+        `;
     });
-});
 
-// Remove Cart Item
-function removeItem(index) {
-    cart.splice(index, 1);
-    updateCart();
+    document.getElementById("cart-total").innerText = total;
 }
 
-// Proceed to Order
-document.getElementById("order-btn").addEventListener("click", function () {
-    if (cart.length === 0) {
-        alert("Please add a dessert to your cart!");
-        return;
-    }
+// CART BUY NOW
+document.getElementById("cart-buy-btn").addEventListener("click", () => {
+    if (cart.length === 0) return;
 
-    document.getElementById("order").scrollIntoView({
-        behavior: "smooth"
-    });
+    selectedName = cart.map(item => item.name + " × " + item.quantity).join(", ");
+    selectedPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    document.getElementById("product-name").innerText = selectedName;
+    document.getElementById("product-price").innerText = selectedPrice;
+    document.getElementById("quantity").value = 1;
+    document.getElementById("quantity").disabled = true;
+    document.getElementById("total-price").innerText = selectedPrice;
+
+    document.getElementById("order-form").style.display = "block";
+    document.getElementById("success-message").style.display = "none";
+    document.getElementById("order-box").style.display = "flex";
 });
 
-// Confirm Order
-document.getElementById("order-form").addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        return;
-    }
-
-    let name = document.getElementById("customer-name").value;
-    let grandTotal = cart.reduce((sum, item) =>
-        sum + item.price * item.quantity, 0
-    );
-
-    document.getElementById("order-message").innerHTML =
-        "<h3>Thank you, " + name + "!</h3>" +
-        "<p>Your order has been confirmed.</p>" +
-        "<p>Total Amount: ₹" + grandTotal + "</p>";
-
+// RESET AFTER SUCCESS
+document.getElementById("order-form").addEventListener("submit", function() {
     cart = [];
     updateCart();
-    this.reset();
+    document.getElementById("cart-box").style.display = "none";
+});
+
+// ENABLE QUANTITY FOR NORMAL ORDER
+document.querySelectorAll(".buy-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.getElementById("quantity").disabled = false;
+    });
 });
