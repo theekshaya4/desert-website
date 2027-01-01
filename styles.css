@@ -1,47 +1,86 @@
 body {
-    font-family: Arial;
-    background-color: lightyellow;
-    text-align: center;
     margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fffbea;
+    color: #333;
 }
 
 header {
-    background-color: orangered;
+    background-color: #ff4500;
     color: white;
+    text-align: center;
     padding: 20px;
+}
+
+header h1 {
+    margin: 5px;
+    font-size: 30px;
 }
 
 nav a {
     color: white;
-    margin: 10px;
     text-decoration: none;
+    margin: 12px;
 }
 
 .hero {
-    background-color: peachpuff;
-    padding: 50px;
+    background-color: #ffe0bd;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h2 {
+    font-size: 30px;
 }
 
 button {
-    background-color: orangered;
+    background-color: #ff4500;
     color: white;
-    padding: 10px;
     border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px;
+}
+
+button:hover {
+    background-color: #cc3700;
 }
 
 .menu {
-    padding: 30px;
+    text-align: center;
+    padding: 30px 15px;
 }
 
 .food {
     background-color: white;
-    margin: 20px;
-    padding: 20px;
+    margin: 20px auto;
+    padding: 25px;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.food h3 {
+    color: #ff4500;
+    font-size: 22px;
+}
+
+.food p {
+    font-size: 18px;
+}
+
+#total {
+    text-align: center;
+    color: #ff4500;
+    padding: 15px;
 }
 
 footer {
     background-color: black;
     color: white;
-    padding: 15px;
+    text-align: center;
+    padding: 20px;
 }
 
