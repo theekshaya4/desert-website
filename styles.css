@@ -18,10 +18,11 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: var(--brown);
+    background:
+        linear-gradient(rgba(50, 29, 22, 0.85), rgba(50, 29, 22, 0.85)),
+        url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=1600') center/cover fixed;
     color: var(--cream);
 }
-
 /* NAVBAR */
 
 header {
