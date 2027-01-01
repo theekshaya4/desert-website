@@ -1,14 +1,27 @@
-document.querySelectorAll('.buy-btn').forEach(button => {
 
-    button.addEventListener('click', function() {
+// Add to Cart
+document.querySelectorAll(".cart-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        alert("Item added to cart successfully! 🤎");
+    });
+});
 
-        let name = this.dataset.name;
-        let price = Number(this.dataset.price);
+// Buy Now
+document.querySelectorAll(".buy-btn").forEach(button => {
+    button.addEventListener("click", () => {
 
-        let quantity = prompt("Enter Quantity:", "1");
+        let name = button.dataset.name;
+        let price = Number(button.dataset.price);
 
-        if (quantity === null) return;
+        let customer = prompt("Enter your name:");
 
+        if (!customer || !customer.trim()) return;
+
+        let address = prompt("Enter your delivery address:");
+
+        if (!address || !address.trim()) return;
+
+        let quantity = prompt("Enter quantity:", "1");
         quantity = Number(quantity);
 
         if (!Number.isInteger(quantity) || quantity < 1) {
@@ -19,13 +32,13 @@ document.querySelectorAll('.buy-btn').forEach(button => {
         let total = price * quantity;
 
         alert(
-            "🎉 ORDER PLACED SUCCESSFULLY!\n\n" +
+            "Order Successfully Placed! 🤎\n\n" +
             "Dessert: " + name +
+            "\nCustomer: " + customer +
+            "\nAddress: " + address +
             "\nQuantity: " + quantity +
             "\nTotal Price: ₹" + total +
-            "\n\nThank you for choosing Daily Drizzle!"
+            "\n\nThank you for ordering at Daily Drizzle!"
         );
-
     });
-
 });
