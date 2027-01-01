@@ -45,8 +45,9 @@ nav a:hover {
     display: flex;
     align-items: center;
     padding: 70px 9%;
-    background: linear-gradient(90deg, rgba(44,27,19,.83), rgba(44,27,19,.2)),
-    url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85');
+    background:
+        linear-gradient(90deg, rgba(44,27,19,.83), rgba(44,27,19,.2)),
+        url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85');
     background-size: cover;
     background-position: center;
     color: white;
@@ -164,4 +165,67 @@ section {
 }
 
 .cart-btn {
-    background: #e9
+    background: #e9ddce;
+    color: #493326;
+}
+
+.buy-btn {
+    background: #4b3025;
+    color: #fffaf3;
+}
+
+.cart-btn:hover,
+.buy-btn:hover {
+    opacity: .8;
+}
+
+.about {
+    background: #e9ddce;
+}
+
+.contact {
+    background: #f6f0e7;
+}
+
+footer {
+    background: #4b3025;
+    color: #f8eee0;
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 5px 10px;
+    }
+}
+
+@media (max-width: 430px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .section-heading h2,
+    .about h2,
+    .contact h2 {
+        font-size: 32px;
+    }
+}
