@@ -23,8 +23,8 @@
 
 <section id="home">
     <h2>A Little Sweetness in Every Moment</h2>
-    <p>Welcome to Daily Drizzle – Your cozy dessert corner.</p>
-    <a href="#menu">Explore Our Menu</a>
+    <p>Discover your favourite desserts at Daily Drizzle.</p>
+    <a href="#menu">Explore Menu</a>
 </section>
 
 <section id="menu">
@@ -32,58 +32,64 @@
 
     <div class="menu-container">
 
-        <div class="dessert">
+        <div class="dessert" data-name="Chocolate Brownie" data-price="149">
             <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500" alt="Chocolate Brownie">
             <h3>Chocolate Brownie</h3>
             <p>Rich and fudgy chocolate delight.</p>
             <h4>₹149</h4>
-            <input type="number" min="1" value="1">
-            <button>Add to Cart</button>
+            <input type="number" min="1" value="1" class="quantity">
+            <button class="add-btn">Add to Cart</button>
+            <button class="buy-btn">Buy Now</button>
         </div>
 
-        <div class="dessert">
-            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500" alt="Cheesecake">
+        <div class="dessert" data-name="Biscoff Cheesecake" data-price="199">
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500" alt="Biscoff Cheesecake">
             <h3>Biscoff Cheesecake</h3>
             <p>Creamy cheesecake with cookie flavour.</p>
             <h4>₹199</h4>
-            <input type="number" min="1" value="1">
-            <button>Add to Cart</button>
+            <input type="number" min="1" value="1" class="quantity">
+            <button class="add-btn">Add to Cart</button>
+            <button class="buy-btn">Buy Now</button>
         </div>
 
-        <div class="dessert">
+        <div class="dessert" data-name="Lava Cake" data-price="179">
             <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Lava Cake">
             <h3>Chocolate Lava Cake</h3>
             <p>Warm cake with a chocolate centre.</p>
             <h4>₹179</h4>
-            <input type="number" min="1" value="1">
-            <button>Add to Cart</button>
+            <input type="number" min="1" value="1" class="quantity">
+            <button class="add-btn">Add to Cart</button>
+            <button class="buy-btn">Buy Now</button>
         </div>
 
-        <div class="dessert">
+        <div class="dessert" data-name="Tiramisu" data-price="189">
             <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500" alt="Tiramisu">
             <h3>Tiramisu</h3>
             <p>A classic creamy coffee dessert.</p>
             <h4>₹189</h4>
-            <input type="number" min="1" value="1">
-            <button>Add to Cart</button>
+            <input type="number" min="1" value="1" class="quantity">
+            <button class="add-btn">Add to Cart</button>
+            <button class="buy-btn">Buy Now</button>
         </div>
 
-        <div class="dessert">
+        <div class="dessert" data-name="Caramel Pudding" data-price="99">
             <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" alt="Caramel Pudding">
             <h3>Caramel Pudding</h3>
             <p>Soft pudding with sweet caramel.</p>
             <h4>₹99</h4>
-            <input type="number" min="1" value="1">
-            <button>Add to Cart</button>
+            <input type="number" min="1" value="1" class="quantity">
+            <button class="add-btn">Add to Cart</button>
+            <button class="buy-btn">Buy Now</button>
         </div>
 
-        <div class="dessert">
+        <div class="dessert" data-name="Chocolate Shake" data-price="129">
             <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500" alt="Chocolate Shake">
             <h3>Chocolate Shake</h3>
             <p>Delicious and creamy chocolate shake.</p>
             <h4>₹129</h4>
-            <input type="number" min="1" value="1">
-            <button>Add to Cart</button>
+            <input type="number" min="1" value="1" class="quantity">
+            <button class="add-btn">Add to Cart</button>
+            <button class="buy-btn">Buy Now</button>
         </div>
 
     </div>
@@ -91,16 +97,49 @@
 
 <section id="cart">
     <h2>Your Shopping Cart 🛒</h2>
-    <div id="cart-items"></div>
+
+    <div id="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
     <h3>Grand Total: ₹<span id="total">0</span></h3>
-    <button>Place Order</button>
+    <button id="order-btn">Proceed to Order</button>
+</section>
+
+<section id="order">
+    <h2>Delivery Details</h2>
+
+    <form id="order-form">
+
+        <input type="text" id="customer-name"
+            placeholder="Your Name" required>
+
+        <input type="tel" id="phone"
+            placeholder="Phone Number" required>
+
+        <textarea id="address"
+            placeholder="Full Delivery Address" required></textarea>
+
+        <input type="text" id="city"
+            placeholder="City" required>
+
+        <input type="text" id="pincode"
+            placeholder="Pincode" required>
+
+        <h3>Order Total: ₹<span id="order-total">0</span></h3>
+
+        <button type="submit">Confirm Order</button>
+
+    </form>
+
+    <div id="order-message"></div>
 </section>
 
 <section id="about">
     <h2>About Daily Drizzle</h2>
     <p>
         Daily Drizzle is a cozy dessert café offering delicious
-        treats made to bring sweetness to your everyday moments.
+        treats to make your everyday moments sweeter.
     </p>
 </section>
 
@@ -118,4 +157,3 @@
 
 </body>
 </html>
-```
