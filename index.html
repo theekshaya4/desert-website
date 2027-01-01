@@ -1,368 +1,233 @@
  
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Daily Drizzle (カウシ) | Café</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-    <!-- HEADER -->
-
-    <header class="header">
-
-        <a href="#home" class="logo">
-            Daily Drizzle
-            <span>(カウシ)</span>
-        </a>
-
-        <nav class="navbar">
-            <a href="#home">Home</a>
-            <a href="#menu">Menu</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-            <a href="#cart" class="cart-link">
-                Cart (<span id="cart-count">0</span>)
-            </a>
-        </nav>
-
-    </header>
-
-
-    <!-- HOME SECTION -->
-
-    <section class="home" id="home">
-
-        <div class="home-content">
-
-            <span class="subtitle">WELCOME TO OUR LITTLE CAFÉ</span>
-
-            <h1>
-                A Little Sweetness
-                <br>
-                in Every Moment.
-            </h1>
-
-            <p>
-                Discover your happy place with delicious desserts,
-                freshly made treats and a little sprinkle of sweetness.
-            </p>
-
-            <a href="#menu" class="btn">Explore Our Menu</a>
-
-        </div>
-
-    </section>
-
-
-    <!-- MENU SECTION -->
-
-    <section class="menu" id="menu">
-
-        <div class="section-heading">
-
-            <span>MADE WITH LOVE</span>
-
-            <h2>Our Sweet Menu</h2>
-
-            <p>A little treat to make your day sweeter.</p>
-
-        </div>
-
-
-        <div class="menu-container">
-
-
-            <!-- ITEM 1 -->
-
-            <div class="menu-card" data-name="Chocolate Brownie" data-price="149">
-
-                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Chocolate Brownie">
-
-                <div class="menu-info">
-
-                    <h3>Chocolate Brownie</h3>
-
-                    <p>Rich, soft and full of chocolate goodness.</p>
-
-                    <h4>₹149</h4>
-
-                    <label>Quantity:</label>
-
-                    <input type="number" class="quantity" value="1" min="1">
-
-                    <p class="item-amount">Amount: ₹149</p>
-
-                    <button class="add-cart" type="button">Add to Cart</button>
-
-                    <button class="buy-now" type="button">Buy Now</button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ITEM 2 -->
-
-            <div class="menu-card" data-name="Biscoff Cheesecake" data-price="199">
-
-                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80" alt="Biscoff Cheesecake">
-
-                <div class="menu-info">
-
-                    <h3>Biscoff Cheesecake</h3>
-
-                    <p>Creamy cheesecake with a caramel biscuit touch.</p>
-
-                    <h4>₹199</h4>
-
-                    <label>Quantity:</label>
-
-                    <input type="number" class="quantity" value="1" min="1">
-
-                    <p class="item-amount">Amount: ₹199</p>
-
-                    <button class="add-cart" type="button">Add to Cart</button>
-
-                    <button class="buy-now" type="button">Buy Now</button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ITEM 3 -->
-
-            <div class="menu-card" data-name="Lava Cake" data-price="179">
-
-                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Lava Cake">
-
-                <div class="menu-info">
-
-                    <h3>Lava Cake</h3>
-
-                    <p>Soft chocolate cake with a gooey centre.</p>
-
-                    <h4>₹179</h4>
-
-                    <label>Quantity:</label>
-
-                    <input type="number" class="quantity" value="1" min="1">
-
-                    <p class="item-amount">Amount: ₹179</p>
-
-                    <button class="add-cart" type="button">Add to Cart</button>
-
-                    <button class="buy-now" type="button">Buy Now</button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ITEM 4 -->
-
-            <div class="menu-card" data-name="Tiramisu" data-price="189">
-
-                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80" alt="Tiramisu">
-
-                <div class="menu-info">
-
-                    <h3>Tiramisu</h3>
-
-                    <p>A delicate coffee-flavoured Italian dessert.</p>
-
-                    <h4>₹189</h4>
-
-                    <label>Quantity:</label>
-
-                    <input type="number" class="quantity" value="1" min="1">
-
-                    <p class="item-amount">Amount: ₹189</p>
-
-                    <button class="add-cart" type="button">Add to Cart</button>
-
-                    <button class="buy-now" type="button">Buy Now</button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ITEM 5 -->
-
-            <div class="menu-card" data-name="Caramel Pudding" data-price="99">
-
-                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" alt="Caramel Pudding">
-
-                <div class="menu-info">
-
-                    <h3>Caramel Pudding</h3>
-
-                    <p>Silky smooth pudding with golden caramel.</p>
-
-                    <h4>₹99</h4>
-
-                    <label>Quantity:</label>
-
-                    <input type="number" class="quantity" value="1" min="1">
-
-                    <p class="item-amount">Amount: ₹99</p>
-
-                    <button class="add-cart" type="button">Add to Cart</button>
-
-                    <button class="buy-now" type="button">Buy Now</button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ITEM 6 -->
-
-            <div class="menu-card" data-name="Chocolate Shake" data-price="129">
-
-                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80" alt="Chocolate Shake">
-
-                <div class="menu-info">
-
-                    <h3>Chocolate Shake</h3>
-
-                    <p>A chilled and creamy chocolate delight.</p>
-
-                    <h4>₹129</h4>
-
-                    <label>Quantity:</label>
-
-                    <input type="number" class="quantity" value="1" min="1">
-
-                    <p class="item-amount">Amount: ₹129</p>
-
-                    <button class="add-cart" type="button">Add to Cart</button>
-
-                    <button class="buy-now" type="button">Buy Now</button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CART SECTION -->
-
-    <section class="cart-section" id="cart">
-
-        <div class="section-heading">
-
-            <span>YOUR FAVOURITE TREATS</span>
-
-            <h2>Your Shopping Cart</h2>
-
-            <p>Everything you love, in one place.</p>
-
-        </div>
-
-        <div id="cart-items">
-
-            <p class="empty-cart">Your cart is empty.</p>
-
-        </div>
-
-        <div class="cart-total">
-
-            <h3>Grand Total: ₹<span id="grand-total">0</span></h3>
-
-            <button type="button" id="place-order" class="order-btn">
-                Place Order
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT SECTION -->
-
-    <section class="about" id="about">
-
-        <div class="section-heading">
-
-            <span>OUR LITTLE STORY</span>
-
-            <h2>About Our Café</h2>
-
-        </div>
-
-        <div class="about-content">
-
-            <p>
-                Welcome to Daily Drizzle (カウシ), a little corner
-                filled with sweetness and warmth. We believe that
-                every day deserves a special treat.
-
-                From rich chocolate brownies to creamy cheesecakes,
-                every dessert brings a little happiness to your day.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTACT SECTION -->
-
-    <section class="contact" id="contact">
-
-        <div class="section-heading">
-
-            <span>COME SAY HELLO</span>
-
-            <h2>Contact Us</h2>
-
-            <p>Sweet moments are always better when shared.</p>
-
-        </div>
-
-        <div class="contact-info">
-
-            <p><strong>Daily Drizzle (カウシ) Café</strong></p>
-
-            <p>Email: hello@dailydrizzle.com</p>
-
-            <p>Thank you for visiting our little café!</p>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer class="footer">
-
-        <h3>Daily Drizzle <span>(カウシ)</span></h3>
-
-        <p>Made with sweetness and love.</p>
-
-        <p>© 2027 Daily Drizzle Café. All Rights Reserved.</p>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT FILE -->
-
-    <script src="script.js"></script>
-
-</body>
-</html>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f6f0e7;
+    color: #493326;
+    font-family: 'Poppins', sans-serif;
+}
+
+.header {
+    background: #4b3025;
+    color: #fff4e7;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #fff4e7;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #d8b995;
+    font-size: 16px;
+}
+
+.navbar a {
+    color: #fff4e7;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 13px;
+}
+
+.navbar a:hover {
+    color: #d8b995;
+}
+
+.home {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    color: white;
+    background: linear-gradient(90deg, #332016cc, #33201633),
+    url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+
+.home-content {
+    max-width: 550px;
+}
+
+.home h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+.home p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.subtitle, .section-heading span {
+    color: #b58b64;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.btn, button {
+    background: #b58b64;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font: 36px 'Playfair Display', serif;
+    margin: 12px;
+}
+
+.section-heading p {
+    color: #887568;
+    font-size: 13px;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.menu-card {
+    background: #fffaf3;
+    text-align: center;
+    padding-bottom: 20px;
+    border: 1px solid #e8d9c8;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.menu-info {
+    padding: 15px;
+}
+
+.menu-info h3 {
+    font: 21px 'Playfair Display', serif;
+    margin-bottom: 8px;
+}
+
+.menu-info p {
+    font-size: 12px;
+    margin: 8px;
+    color: #887568;
+}
+
+.menu-info h4, .item-amount {
+    color: #895b3d;
+    margin: 10px;
+}
+
+.quantity {
+    width: 55px;
+    padding: 6px;
+    margin: 8px;
+}
+
+.add-cart, .buy-now {
+    margin: 5px;
+}
+
+.buy-now {
+    background: #4b3025;
+}
+
+.cart-section, .about {
+    background: #e9ddce;
+    text-align: center;
+}
+
+.cart-total {
+    margin-top: 25px;
+}
+
+.cart-total h3 {
+    margin-bottom: 20px;
+}
+
+#cart-items p {
+    padding: 10px;
+}
+
+.empty-cart {
+    color: #806b5c;
+}
+
+.about-content {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2;
+    color: #735e4f;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact-info p {
+    margin: 12px;
+    color: #806b5c;
+}
+
+.footer {
+    background: #4b3025;
+    color: #f6eadd;
+    text-align: center;
+    padding: 25px;
+    line-height: 2;
+}
+
+.footer span {
+    color: #d8b995;
+}
+
+@media (max-width: 750px) {
+    .header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar {
+        text-align: center;
+    }
+
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 450px) {
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+}
