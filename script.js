@@ -8,37 +8,38 @@ document.querySelectorAll(".cart-btn").forEach(button => {
 
 // Buy Now
 document.querySelectorAll(".buy-btn").forEach(button => {
-    button.addEventListener("click", () => {
+  document.addEventListener("DOMContentLoaded", function () {
 
-        let name = button.dataset.name;
-        let price = Number(button.dataset.price);
+    document.querySelectorAll(".buy-btn").forEach(button => {
 
-        let customer = prompt("Enter your name:");
+        button.addEventListener("click", function () {
 
-        if (!customer || !customer.trim()) return;
+            let name = this.dataset.name;
+            let price = Number(this.dataset.price);
 
-        let address = prompt("Enter your delivery address:");
+            let customer = prompt("Enter your name:");
+            if (!customer) return;
 
-        if (!address || !address.trim()) return;
+            let address = prompt("Enter your delivery address:");
+            if (!address) return;
 
-        let quantity = prompt("Enter quantity:", "1");
-        quantity = Number(quantity);
+            let quantity = Number(prompt("Enter quantity:", "1"));
 
-        if (!Number.isInteger(quantity) || quantity < 1) {
-            alert("Please enter a valid quantity!");
-            return;
-        }
+            if (!Number.isInteger(quantity) || quantity < 1) {
+                alert("Enter valid quantity!");
+                return;
+            }
 
-        let total = price * quantity;
+            let total = price * quantity;
 
-        alert(
-            "Order Successfully Placed! 🤎\n\n" +
-            "Dessert: " + name +
-            "\nCustomer: " + customer +
-            "\nAddress: " + address +
-            "\nQuantity: " + quantity +
-            "\nTotal Price: ₹" + total +
-            "\n\nThank you for ordering at Daily Drizzle!"
-        );
+            alert("Order Successfully Placed! 🤎\n" +
+                "Dessert: " + name +
+                "\nCustomer: " + customer +
+                "\nAddress: " + address +
+                "\nQuantity: " + quantity +
+                "\nTotal: ₹" + total);
+        });
+
     });
-});
+
+});  
